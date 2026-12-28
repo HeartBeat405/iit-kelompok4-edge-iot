@@ -25,6 +25,7 @@ static constexpr float    CLEAR_THRESHOLD   = ANOMALY_THRESHOLD - HYSTERESIS;
 U8G2_SSD1306_72X40_ER_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
 
 static esp_mqtt_client_handle_t mqttClient = nullptr;
+static const char* activeMqttUri = MQTT_URI_1;
 static volatile bool mqttConnected = false;
 static bool alarmActive = false;
 static uint32_t seqCounter = 0;
@@ -173,7 +174,7 @@ static void initMqttClient() {
   static const char* lwtPayload = "{\"node_id\":\"esp32_01\",\"status\":\"offline\"}";
 
   esp_mqtt_client_config_t mqtt_cfg = {};
-  mqtt_cfg.broker.address.uri = MQTT_URI;
+  mqtt_cfg.broker.address.uri = activeMqttUri;
   mqtt_cfg.broker.verification.certificate = CA_CERT_PEM;
 
   mqtt_cfg.credentials.client_id = NODE_ID;
@@ -193,6 +194,36 @@ static void initMqttClient() {
   esp_mqtt_client_start(mqttClient);
 }
 
+static bool tryConnectWiFi(const char* ssid, const char* pass, uint32_t timeoutMs) {
+  if (!ssid || ssid[0] == '\0') {
+    return false;
+  }
+  WiFi.disconnect(true);
+  delay(100);
+  WiFi.begin(ssid, pass);
+  uint32_t start = millis();
+  while (WiFi.status() != WL_CONNECTED && (millis() - start) < timeoutMs) {
+    delay(250);
+  }
+  return WiFi.status() == WL_CONNECTED;
+}
+
+static void connectWiFiWithFallback() {
+  WiFi.mode(WIFI_STA);
+  while (true) {
+    if (tryConnectWiFi(WIFI_SSID_1, WIFI_PASS_1, 10000)) {
+      activeMqttUri = MQTT_URI_1;
+      Serial.printf("[wifi] ssid=%s ip=%s\n", WIFI_SSID_1, WiFi.localIP().toString().c_str());
+      return;
+    }
+    if (tryConnectWiFi(WIFI_SSID_2, WIFI_PASS_2, 10000)) {
+      activeMqttUri = MQTT_URI_2;
+      Serial.printf("[wifi] ssid=%s ip=%s\n", WIFI_SSID_2, WiFi.localIP().toString().c_str());
+      return;
+    }
+  }
+}
+
 void setup() {
   Serial.begin(115200);
   delay(500);
@@ -204,12 +235,7 @@ void setup() {
   u8g2.begin();
   renderOLED();
 
-  WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASS);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-  }
-  Serial.printf("[wifi] ip=%s\n", WiFi.localIP().toString().c_str());
+  connectWiFiWithFallback();
 
   configTime(7 * 3600, 0, "pool.ntp.org", "time.nist.gov");
   initMqttClient();

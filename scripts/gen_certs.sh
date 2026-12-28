@@ -86,9 +86,14 @@ EOF
 }
 
 EDGE_HOST_IP="${EDGE_HOST_IP:-192.168.100.11}"
+EDGE_HOST_IP_2="${EDGE_HOST_IP_2:-}"
+EDGE_SAN="DNS:mosquitto-edge,DNS:localhost,IP:127.0.0.1,IP:${EDGE_HOST_IP}"
+if [ -n "${EDGE_HOST_IP_2}" ]; then
+  EDGE_SAN="${EDGE_SAN},IP:${EDGE_HOST_IP_2}"
+fi
 
 echo "[2/4] Generating server certs..."
-generate_server_cert "${EDGE_CERTS}" "mosquitto-edge" "DNS:mosquitto-edge,DNS:localhost,IP:127.0.0.1,IP:${EDGE_HOST_IP}"
+generate_server_cert "${EDGE_CERTS}" "mosquitto-edge" "${EDGE_SAN}"
 generate_server_cert "${CLOUD_CERTS}" "mosquitto-cloud" "DNS:mosquitto-cloud,DNS:localhost,IP:127.0.0.1"
 
 generate_passwd_file() {
