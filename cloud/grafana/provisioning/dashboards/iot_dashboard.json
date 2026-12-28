@@ -4,8 +4,8 @@
   "tags": ["iot", "mqtt", "edge-cloud", "kelompok-4"],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 2,
-  "refresh": "5s",
+  "version": 3,
+  "refresh": "2s",
   "time": {
     "from": "now-5m",
     "to": "now"
@@ -321,7 +321,7 @@
           "refId": "A",
           "queryType": "time series",
           "timeColumns": ["time"],
-          "rawQueryText": "SELECT ((ts_sec / 5) * 5) AS time, ROUND(AVG(COALESCE(suhu_avg, suhu)), 2) AS \"Rata-rata Ruangan\", ROUND(MAX(COALESCE(suhu_max, suhu)), 2) AS \"Suhu Maksimum\", ROUND(MIN(COALESCE(suhu_min, suhu)), 2) AS \"Suhu Minimum\" FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 GROUP BY (ts_sec / 5) ORDER BY time ASC;"
+          "rawQueryText": "SELECT ((ts_sec / 2) * 2) AS time, ROUND(AVG(COALESCE(suhu_avg, suhu)), 2) AS \"Rata-rata Ruangan\", ROUND(MAX(COALESCE(suhu_max, suhu)), 2) AS \"Suhu Maksimum\", ROUND(MIN(COALESCE(suhu_min, suhu)), 2) AS \"Suhu Minimum\" FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 GROUP BY (ts_sec / 2) ORDER BY time ASC;"
         }
       ]
     },
@@ -385,7 +385,7 @@
           "refId": "A",
           "queryType": "time series",
           "timeColumns": ["time"],
-          "rawQueryText": "SELECT ((ts_sec / 5) * 5) AS time, ROUND(AVG(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Rata-rata Ruangan\", ROUND(MAX(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Kelembapan Maksimum\", ROUND(MIN(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Kelembapan Minimum\" FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 GROUP BY (ts_sec / 5) ORDER BY time ASC;"
+          "rawQueryText": "SELECT ((ts_sec / 2) * 2) AS time, ROUND(AVG(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Rata-rata Ruangan\", ROUND(MAX(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Kelembapan Maksimum\", ROUND(MIN(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Kelembapan Minimum\" FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 GROUP BY (ts_sec / 2) ORDER BY time ASC;"
         }
       ]
     },

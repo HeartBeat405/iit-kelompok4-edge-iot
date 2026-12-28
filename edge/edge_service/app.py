@@ -261,6 +261,24 @@ class EdgeService:
             self.edge_client.publish(f"kel4/rs01/{node_id}/alarm", clear_payload, qos=1)
             log.info("[ALARM_OFF] node=%s suhu=%.2f C (< %.1f C)", node_id, suhu, CLEAR_THRESHOLD)
 
+            self.anomaly_seq[node_id] += 1
+            aseq = self.anomaly_seq[node_id]
+            clear_cloud_payload = json.dumps(
+                {
+                    "node_id": node_id,
+                    "jenis_pesan": "anomali",
+                    "seq": aseq,
+                    "telemetri_seq": tele_seq,
+                    "ts": ts,
+                    "suhu": round(suhu, 2),
+                    "kelembapan": round(kelembapan, 2),
+                    "status_alarm": "OK",
+                }
+            )
+            self._enqueue_and_try_publish(
+                node_id, "anomali", aseq, f"kel4/cloud/rs01/{node_id}/anomali", clear_cloud_payload
+            )
+
     def _on_cloud_connect(self, client, userdata, flags, reason_code, properties):
         if reason_code == 0:
             self.cloud_connected.set()
