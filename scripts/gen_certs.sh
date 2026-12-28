@@ -105,7 +105,7 @@ generate_passwd_file() {
     for pair in "$@"; do
       mosquitto_passwd -b "${passwd_file}" "${pair%%:*}" "${pair#*:}"
     done
-  elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+  elif [ -z "${MSYSTEM:-}" ] && command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
     local mount_dir
     mount_dir="$(dirname "${passwd_file}")"
     for pair in "$@"; do
