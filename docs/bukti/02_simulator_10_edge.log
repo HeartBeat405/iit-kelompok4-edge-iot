@@ -1,0 +1,9 @@
+2026-12-28 13:29:56,198 [INFO] [simulator] Mulai simulator: sensors=10 mode=edge target=localhost:8883 interval=5.0s duration=120s
+2026-12-28 13:30:11,213 [INFO] [simulator] Progress 15s | sent=30 | puback=40 | anomalies=6 | bytes=2280
+2026-12-28 13:30:26,227 [INFO] [simulator] Progress 30s | sent=60 | puback=70 | anomalies=10 | bytes=4560
+2026-12-28 13:30:41,250 [INFO] [simulator] Progress 45s | sent=90 | puback=100 | anomalies=11 | bytes=6840
+2026-12-28 13:30:56,263 [INFO] [simulator] Progress 60s | sent=120 | puback=130 | anomalies=17 | bytes=9150
+2026-12-28 13:31:11,286 [INFO] [simulator] Progress 75s | sent=150 | puback=160 | anomalies=20 | bytes=11460
+2026-12-28 13:31:26,298 [INFO] [simulator] Progress 90s | sent=180 | puback=190 | anomalies=25 | bytes=13770
+2026-12-28 13:31:41,317 [INFO] [simulator] Progress 105s | sent=210 | puback=220 | anomalies=28 | bytes=16080
+2026-12-28 13:31:57,353 [INFO] [simulator] Selesai (121.2s): sent=240 | puback=260 | anomalies=33 | bytes=18390

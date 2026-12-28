@@ -1,0 +1,261 @@
+﻿
+2026-12-28T06:28:04: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:04: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-28T06:28:04: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:04: Opening ipv6 listen socket on port 1883.
+2026-12-28T06:28:04: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:04: Error: Address in use
+2026-12-28T06:28:04: mosquitto version 2.1.4 terminating
+2026-12-28T06:28:04: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-28T06:28:07: mosquitto version 2.1.4 starting
+2026-12-28T06:28:07: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-28T06:28:07: Bridge support available.
+2026-12-28T06:28:07: Persistence support available.
+2026-12-28T06:28:07: TLS support available.
+2026-12-28T06:28:07: TLS-PSK support available.
+2026-12-28T06:28:07: Websockets support available.
+2026-12-28T06:28:07: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+
+2026-12-28T06:28:07: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+
+2026-12-28T06:28:07: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:07: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-28T06:28:07: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
+
+2026-12-28T06:28:07: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
+
+2026-12-28T06:28:07: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:07: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-28T06:28:07: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:07: Opening ipv6 listen socket on port 1883.
+2026-12-28T06:28:07: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:07: Error: Address in use
+2026-12-28T06:28:07: mosquitto version 2.1.4 terminating
+2026-12-28T06:28:07: Saving in-memory database to /mosquitto/data//mosquitto.db.
+docker.exe : 2026-12-28T06:28:07: Creating default listener due to 'max_connections' option.
+At line:6 char:1
++ & $docker logs --tail 250 mosquitto-cloud 2>&1 | Out-File -Encoding u ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-28T06:2...ctions' option.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-28T06:28:11: mosquitto version 2.1.4 starting
+2026-12-28T06:28:07: It is best practice to define a 'listener' first. Using the 'max_connections' option without a 
+listener will be disabled in the future.
+2026-12-28T06:28:07: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+2026-12-28T06:28:07: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:28:07: Restored 0 base messages
+2026-12-28T06:28:07: Restored 0 retained messages
+2026-12-28T06:28:07: Restored 0 clients
+2026-12-28T06:28:07: Restored 0 subscriptions
+2026-12-28T06:28:07: Restored 0 client messages
+2026-12-28T06:28:11: Creating default listener due to 'max_connections' option.
+2026-12-28T06:28:11: It is best practice to define a 'listener' first. Using the 'max_connections' option without a 
+listener will be disabled in the future.
+2026-12-28T06:28:11: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+2026-12-28T06:28:11: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:28:11: Restored 0 base messages
+2026-12-28T06:28:11: Restored 0 retained messages
+2026-12-28T06:28:11: Restored 0 clients
+2026-12-28T06:28:11: Restored 0 subscriptions
+2026-12-28T06:28:11: Restored 0 client messages
+2026-12-28T06:28:11: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-28T06:28:11: Bridge support available.
+2026-12-28T06:28:11: Persistence support available.
+2026-12-28T06:28:11: TLS support available.
+2026-12-28T06:28:11: TLS-PSK support available.
+2026-12-28T06:28:11: Websockets support available.
+2026-12-28T06:28:11: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+
+2026-12-28T06:28:11: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+
+2026-12-28T06:28:11: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:11: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-28T06:28:11: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
+
+2026-12-28T06:28:11: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
+
+2026-12-28T06:28:11: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:11: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-28T06:28:11: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:11: Opening ipv6 listen socket on port 1883.
+2026-12-28T06:28:11: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:11: Error: Address in use
+2026-12-28T06:28:11: mosquitto version 2.1.4 terminating
+2026-12-28T06:28:11: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-28T06:28:20: mosquitto version 2.1.4 starting
+2026-12-28T06:28:20: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-28T06:28:20: Bridge support available.
+2026-12-28T06:28:20: Persistence support available.
+2026-12-28T06:28:20: TLS support available.
+2026-12-28T06:28:20: TLS-PSK support available.
+2026-12-28T06:28:20: Creating default listener due to 'max_connections' option.
+2026-12-28T06:28:20: Websockets support available.
+2026-12-28T06:28:20: It is best practice to define a 'listener' first. Using the 'max_connections' option without a 
+listener will be disabled in the future.
+2026-12-28T06:28:20: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+2026-12-28T06:28:20: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:28:20: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+
+2026-12-28T06:28:20: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+
+2026-12-28T06:28:20: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:20: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-28T06:28:20: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
+
+2026-12-28T06:28:20: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
+
+2026-12-28T06:28:20: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:20: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-28T06:28:20: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:20: Opening ipv6 listen socket on port 1883.
+2026-12-28T06:28:20: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:20: Error: Address in use
+2026-12-28T06:28:20: mosquitto version 2.1.4 terminating
+2026-12-28T06:28:20: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-28T06:28:33: mosquitto version 2.1.4 starting
+2026-12-28T06:28:33: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-28T06:28:33: Bridge support available.
+2026-12-28T06:28:33: Persistence support available.
+2026-12-28T06:28:33: TLS support available.
+2026-12-28T06:28:33: TLS-PSK support available.
+2026-12-28T06:28:20: Restored 0 base messages
+2026-12-28T06:28:20: Restored 0 retained messages
+2026-12-28T06:28:20: Restored 0 clients
+2026-12-28T06:28:20: Restored 0 subscriptions
+2026-12-28T06:28:20: Restored 0 client messages
+2026-12-28T06:28:33: Creating default listener due to 'max_connections' option.
+2026-12-28T06:28:33: It is best practice to define a 'listener' first. Using the 'max_connections' option without a 
+listener will be disabled in the future.
+2026-12-28T06:28:33: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+2026-12-28T06:28:33: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:28:33: Restored 0 base messages
+2026-12-28T06:28:33: Restored 0 retained messages
+2026-12-28T06:28:33: Restored 0 clients
+2026-12-28T06:28:33: Restored 0 subscriptions
+2026-12-28T06:28:33: Restored 0 client messages
+2026-12-28T06:29:01: Creating default listener due to 'max_connections' option.
+2026-12-28T06:29:01: It is best practice to define a 'listener' first. Using the 'max_connections' option without a 
+listener will be disabled in the future.
+2026-12-28T06:29:01: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+2026-12-28T06:29:01: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:29:01: Restored 0 base messages
+2026-12-28T06:29:01: Restored 0 retained messages
+2026-12-28T06:29:01: Restored 0 clients
+2026-12-28T06:29:01: Restored 0 subscriptions
+2026-12-28T06:29:01: Restored 0 client messages
+2026-12-28T06:29:24: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+2026-12-28T06:29:24: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:29:24: Restored 0 base messages
+2026-12-28T06:28:33: Websockets support available.
+2026-12-28T06:28:33: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+
+2026-12-28T06:28:33: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+
+2026-12-28T06:28:33: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:33: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-28T06:28:33: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
+
+2026-12-28T06:28:33: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
+
+2026-12-28T06:28:33: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:28:33: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-28T06:28:33: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:29:24: Restored 0 retained messages
+2026-12-28T06:29:24: Restored 0 clients
+2026-12-28T06:29:24: Restored 0 subscriptions
+2026-12-28T06:29:24: Restored 0 client messages
+2026-12-28T06:28:33: Opening ipv6 listen socket on port 1883.
+2026-12-28T06:28:33: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:28:33: Error: Address in use
+2026-12-28T06:28:33: mosquitto version 2.1.4 terminating
+2026-12-28T06:28:33: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-28T06:29:01: mosquitto version 2.1.4 starting
+2026-12-28T06:29:01: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-28T06:29:01: Bridge support available.
+2026-12-28T06:29:01: Persistence support available.
+2026-12-28T06:29:01: TLS support available.
+2026-12-28T06:29:01: TLS-PSK support available.
+2026-12-28T06:29:01: Websockets support available.
+2026-12-28T06:29:01: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+
+2026-12-28T06:29:01: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+
+2026-12-28T06:29:01: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:29:01: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-28T06:29:01: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
+
+2026-12-28T06:29:01: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
+
+2026-12-28T06:29:01: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:29:01: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-28T06:29:01: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:29:01: Opening ipv6 listen socket on port 1883.
+2026-12-28T06:29:01: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:29:01: Error: Address in use
+2026-12-28T06:29:01: mosquitto version 2.1.4 terminating
+2026-12-28T06:29:01: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-28T06:29:24: mosquitto version 2.1.4 starting
+2026-12-28T06:29:24: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-28T06:29:24: Bridge support available.
+2026-12-28T06:29:24: Persistence support available.
+2026-12-28T06:29:24: TLS support available.
+2026-12-28T06:29:24: TLS-PSK support available.
+2026-12-28T06:29:24: Websockets support available.
+2026-12-28T06:29:24: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+
+2026-12-28T06:29:24: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+
+2026-12-28T06:29:24: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:29:24: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-28T06:29:24: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
+
+2026-12-28T06:29:24: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
+
+2026-12-28T06:29:24: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:29:24: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-28T06:29:24: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:29:24: Opening ipv4 listen socket on port 8883.
+2026-12-28T06:29:24: mosquitto version 2.1.4 running
+2026-12-28T06:29:25: New connection from 172.20.0.3:37553 on port 1883.
+2026-12-28T06:29:25: New client connected from 172.20.0.3:37553 as cloud_ingest_service (p4, c0, k30, u'cloud_ingest').
+2026-12-28T06:29:28: New connection from 172.19.0.2:46153 on port 8883.
+2026-12-28T06:29:28: New client connected from 172.19.0.2:46153 as edge_service_cloud_uplink (p4, c0, k30, u'edge_svc').
+2026-12-28T06:29:28: Client edge_service_cloud_uplink negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+2026-12-28T06:29:28: New connection from 172.19.0.2:45461 on port 8883.
+2026-12-28T06:29:28: OpenSSL Error while trying to get the error[0]: error:0A000126:SSL routines::unexpected eof while reading
+2026-12-28T06:29:28: OpenSSL Error while trying to get the error[1]: error:80000020:system library::Broken pipe
+2026-12-28T06:29:28: Client edge_service_cloud_uplink [172.19.0.2:46153] disconnected: connection closed by client.
+2026-12-28T06:29:28: Client edge_service_cloud_uplink [172.19.0.2:46153] disconnected: session taken over.
+2026-12-28T06:29:28: New client connected from 172.19.0.2:45461 as edge_service_cloud_uplink (p4, c0, k30, u'edge_svc').
+2026-12-28T06:29:28: Client edge_service_cloud_uplink negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+2026-12-28T06:31:07: Client edge_service_cloud_uplink [172.19.0.2:45461] disconnected: exceeded timeout.
+2026-12-28T06:31:30: New connection from 172.19.0.2:56859 on port 8883.
+2026-12-28T06:31:30: Client edge_service_cloud_uplink [172.19.0.2:45461] disconnected: session taken over.
+2026-12-28T06:31:30: New client connected from 172.19.0.2:56859 as edge_service_cloud_uplink (p4, c0, k30, u'edge_svc').
+2026-12-28T06:31:30: Client edge_service_cloud_uplink negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
