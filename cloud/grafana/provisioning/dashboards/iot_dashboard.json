@@ -37,7 +37,7 @@
     {
       "id": 1,
       "type": "gauge",
-      "title": "Suhu Ruang Server",
+      "title": "Suhu Ruang Server (Live)",
       "datasource": {
         "type": "frser-sqlite-datasource",
         "uid": "sqlite-iot"
@@ -74,7 +74,7 @@
         {
           "refId": "A",
           "queryType": "table",
-          "rawQueryText": "SELECT ROUND(AVG(COALESCE(suhu_avg, suhu)), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= (SELECT COALESCE(MAX(ts_sec), 0) - 300 FROM cloud_messages);"
+          "rawQueryText": "SELECT ROUND(COALESCE(suhu, suhu_avg), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') ORDER BY ts_sec DESC, id DESC LIMIT 1;"
         }
       ]
     },
@@ -118,7 +118,7 @@
         {
           "refId": "A",
           "queryType": "table",
-          "rawQueryText": "SELECT ROUND(AVG(COALESCE(suhu_avg, suhu)), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= (SELECT COALESCE(MAX(ts_sec), 0) - 300 FROM cloud_messages);"
+          "rawQueryText": "SELECT ROUND(COALESCE(suhu, suhu_avg), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') ORDER BY ts_sec DESC, id DESC LIMIT 1;"
         }
       ]
     },
@@ -163,7 +163,7 @@
         {
           "refId": "A",
           "queryType": "table",
-          "rawQueryText": "SELECT ROUND(AVG(COALESCE(kelembapan_avg, kelembapan)), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= (SELECT COALESCE(MAX(ts_sec), 0) - 300 FROM cloud_messages);"
+          "rawQueryText": "SELECT ROUND(COALESCE(kelembapan, kelembapan_avg), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') ORDER BY ts_sec DESC, id DESC LIMIT 1;"
         }
       ]
     },
