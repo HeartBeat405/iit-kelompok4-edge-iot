@@ -1,4 +1,3 @@
--- Skema SQLite Edge Service Store-and-Forward Buffer (Kelompok 4)
 PRAGMA journal_mode = WAL;
 PRAGMA synchronous = NORMAL;
 

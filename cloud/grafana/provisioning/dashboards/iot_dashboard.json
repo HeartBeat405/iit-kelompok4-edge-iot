@@ -4,75 +4,193 @@
   "tags": ["iot", "mqtt", "edge-cloud", "kelompok-4"],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "5s",
   "time": {
-    "from": "now-1h",
+    "from": "now-5m",
     "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "node",
+        "label": "Node Sensor",
+        "type": "query",
+        "datasource": {
+          "type": "frser-sqlite-datasource",
+          "uid": "sqlite-iot"
+        },
+        "query": "SELECT DISTINCT node_id FROM cloud_messages ORDER BY node_id;",
+        "refresh": 2,
+        "includeAll": true,
+        "allValue": "All",
+        "multi": false,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        }
+      }
+    ]
   },
   "panels": [
     {
       "id": 1,
-      "type": "stat",
-      "title": "Suhu Rata-rata Terkini (°C)",
-      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
-      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "type": "gauge",
+      "title": "Suhu Ruang Server",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "sqlite-iot"
+      },
+      "gridPos": { "h": 5, "w": 5, "x": 0, "y": 0 },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "showThresholdLabels": true,
+        "showThresholdMarkers": true
+      },
       "fieldConfig": {
         "defaults": {
           "unit": "celsius",
+          "decimals": 1,
+          "min": 15,
+          "max": 45,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               { "color": "green", "value": null },
-              { "color": "orange", "value": 29 },
+              { "color": "yellow", "value": 28 },
               { "color": "red", "value": 30 }
             ]
           }
-        }
+        },
+        "overrides": []
       },
       "targets": [
         {
           "refId": "A",
           "queryType": "table",
-          "rawQueryText": "SELECT ROUND(AVG(COALESCE(suhu_avg, suhu)), 2) AS suhu_avg FROM cloud_messages WHERE ts_sec >= strftime('%s', 'now') - 300;"
+          "rawQueryText": "SELECT ROUND(AVG(COALESCE(suhu_avg, suhu)), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= (SELECT COALESCE(MAX(ts_sec), 0) - 300 FROM cloud_messages);"
         }
       ]
     },
     {
       "id": 2,
       "type": "stat",
-      "title": "Kelembapan Rata-rata Terkini (%)",
-      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
-      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "title": "Suhu Rata-rata (°C)",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "sqlite-iot"
+      },
+      "gridPos": { "h": 5, "w": 5, "x": 5, "y": 0 },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
+          "unit": "celsius",
+          "decimals": 1,
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "blue", "value": null },
-              { "color": "green", "value": 40 },
-              { "color": "orange", "value": 80 }
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 28 },
+              { "color": "red", "value": 30 }
             ]
           }
-        }
+        },
+        "overrides": []
       },
       "targets": [
         {
           "refId": "A",
           "queryType": "table",
-          "rawQueryText": "SELECT ROUND(AVG(COALESCE(kelembapan_avg, kelembapan)), 1) AS kelembapan_avg FROM cloud_messages WHERE ts_sec >= strftime('%s', 'now') - 300;"
+          "rawQueryText": "SELECT ROUND(AVG(COALESCE(suhu_avg, suhu)), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= (SELECT COALESCE(MAX(ts_sec), 0) - 300 FROM cloud_messages);"
         }
       ]
     },
     {
       "id": 3,
       "type": "stat",
-      "title": "Total Anomali (>= 30.0 °C)",
-      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
-      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "title": "Kelembapan Rata-rata (%)",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "sqlite-iot"
+      },
+      "gridPos": { "h": 5, "w": 5, "x": 10, "y": 0 },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
       "fieldConfig": {
         "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null },
+              { "color": "green", "value": 40 },
+              { "color": "yellow", "value": 75 },
+              { "color": "red", "value": 85 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "rawQueryText": "SELECT ROUND(AVG(COALESCE(kelembapan_avg, kelembapan)), 1) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= (SELECT COALESCE(MAX(ts_sec), 0) - 300 FROM cloud_messages);"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Total Anomali (>= 30.0 °C)",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "sqlite-iot"
+      },
+      "gridPos": { "h": 5, "w": 5, "x": 15, "y": 0 },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -80,41 +198,94 @@
               { "color": "red", "value": 1 }
             ]
           }
-        }
+        },
+        "overrides": []
       },
       "targets": [
         {
           "refId": "A",
           "queryType": "table",
-          "rawQueryText": "SELECT COUNT(*) AS total_anomali FROM cloud_messages WHERE jenis_pesan = 'anomali';"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "type": "stat",
-      "title": "Jumlah Node Aktif",
-      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
-      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
-      "targets": [
-        {
-          "refId": "A",
-          "queryType": "table",
-          "rawQueryText": "SELECT COUNT(DISTINCT node_id) AS node_aktif FROM cloud_messages;"
+          "rawQueryText": "SELECT COUNT(*) AS value FROM cloud_messages WHERE jenis_pesan = 'anomali' AND ('${node}' = 'All' OR node_id = '${node}');"
         }
       ]
     },
     {
       "id": 5,
+      "type": "stat",
+      "title": "Node Aktif",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "sqlite-iot"
+      },
+      "gridPos": { "h": 5, "w": 4, "x": 20, "y": 0 },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": ["lastNotNull"],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null },
+              { "color": "green", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "rawQueryText": "SELECT COUNT(DISTINCT node_id) AS value FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}');"
+        }
+      ]
+    },
+    {
+      "id": 6,
       "type": "timeseries",
-      "title": "Grafik Suhu Ruangan (°C) - Ambang Anomali 30.0 °C",
-      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
-      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 4 },
+      "title": "Suhu Ruangan (°C)",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "sqlite-iot"
+      },
+      "gridPos": { "h": 10, "w": 12, "x": 0, "y": 5 },
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": ["lastNotNull", "mean", "max"]
+        }
+      },
       "fieldConfig": {
         "defaults": {
           "unit": "celsius",
+          "decimals": 1,
           "custom": {
-            "thresholdsStyle": { "mode": "line" }
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "showPoints": "never",
+            "spanNulls": true,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
           },
           "thresholds": {
             "mode": "absolute",
@@ -123,48 +294,183 @@
               { "color": "red", "value": 30 }
             ]
           }
-        }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Rata-rata Ruangan" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Suhu Maksimum" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Suhu Minimum" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } }
+            ]
+          }
+        ]
       },
       "targets": [
         {
           "refId": "A",
           "queryType": "time series",
           "timeColumns": ["time"],
-          "rawQueryText": "SELECT ts_sec AS time, node_id, COALESCE(suhu_avg, suhu) AS suhu FROM cloud_messages WHERE ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 ORDER BY ts_sec ASC;"
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "type": "timeseries",
-      "title": "Grafik Kelembapan Ruangan (%)",
-      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
-      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 4 },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent"
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "queryType": "time series",
-          "timeColumns": ["time"],
-          "rawQueryText": "SELECT ts_sec AS time, node_id, COALESCE(kelembapan_avg, kelembapan) AS kelembapan FROM cloud_messages WHERE ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 ORDER BY ts_sec ASC;"
+          "rawQueryText": "SELECT ((ts_sec / 5) * 5) AS time, ROUND(AVG(COALESCE(suhu_avg, suhu)), 2) AS \"Rata-rata Ruangan\", ROUND(MAX(COALESCE(suhu_max, suhu)), 2) AS \"Suhu Maksimum\", ROUND(MIN(COALESCE(suhu_min, suhu)), 2) AS \"Suhu Minimum\" FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 GROUP BY (ts_sec / 5) ORDER BY time ASC;"
         }
       ]
     },
     {
       "id": 7,
+      "type": "timeseries",
+      "title": "Kelembapan Ruangan (%)",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "sqlite-iot"
+      },
+      "gridPos": { "h": 10, "w": 12, "x": 12, "y": 5 },
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": ["lastNotNull", "mean", "max"]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "showPoints": "never",
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Rata-rata Ruangan" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "super-light-blue" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Kelembapan Maksimum" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "orange" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Kelembapan Minimum" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "time series",
+          "timeColumns": ["time"],
+          "rawQueryText": "SELECT ((ts_sec / 5) * 5) AS time, ROUND(AVG(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Rata-rata Ruangan\", ROUND(MAX(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Kelembapan Maksimum\", ROUND(MIN(COALESCE(kelembapan_avg, kelembapan)), 1) AS \"Kelembapan Minimum\" FROM cloud_messages WHERE ('${node}' = 'All' OR node_id = '${node}') AND ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 GROUP BY (ts_sec / 5) ORDER BY time ASC;"
+        }
+      ]
+    },
+    {
+      "id": 8,
       "type": "table",
       "title": "Riwayat Anomali Suhu (>= 30.0 °C)",
-      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 13 },
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "sqlite-iot"
+      },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 15 },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "suhu" },
+            "properties": [
+              { "id": "displayName", "value": "Suhu" },
+              { "id": "unit", "value": "celsius" },
+              { "id": "decimals", "value": 1 }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "kelembapan" },
+            "properties": [
+              { "id": "displayName", "value": "Kelembapan" },
+              { "id": "unit", "value": "percent" },
+              { "id": "decimals", "value": 0 }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "status_alarm" },
+            "properties": [
+              { "id": "displayName", "value": "Status Alarm" },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "ALARM_ON": {
+                        "text": "ALARM_ON",
+                        "color": "dark-red",
+                        "index": 0
+                      },
+                      "OK": {
+                        "text": "OK",
+                        "color": "dark-green",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "targets": [
         {
           "refId": "A",
           "queryType": "table",
-          "rawQueryText": "SELECT datetime(ts_sec, 'unixepoch', 'localtime') AS waktu, node_id, seq, suhu, kelembapan, status_alarm FROM cloud_messages WHERE jenis_pesan = 'anomali' ORDER BY ts_sec DESC, id DESC LIMIT 100;"
+          "rawQueryText": "SELECT datetime(ts_sec, 'unixepoch', 'localtime') AS waktu, node_id, seq, ROUND(COALESCE(suhu, suhu_max, suhu_avg), 1) AS suhu, ROUND(COALESCE(kelembapan, kelembapan_avg), 1) AS kelembapan, status_alarm FROM cloud_messages WHERE jenis_pesan = 'anomali' AND ('${node}' = 'All' OR node_id = '${node}') ORDER BY ts_sec DESC, id DESC LIMIT 100;"
         }
       ]
     }

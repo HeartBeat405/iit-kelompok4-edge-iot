@@ -1,9 +1,4 @@
-# Contoh crontab harian untuk backup SQLite Edge & Cloud (Kelompok 4)
-# Pasang dengan: crontab scripts/crontab.example
-# Sesuaikan path /path/to/IoT dengan lokasi repositori di server/PC Anda.
-
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
-# Jalankan backup harian setiap pukul 02:00 WIB dan simpan log
-0 2 * * * /path/to/IoT/scripts/backup.sh >> /path/to/IoT/backups/backup.log 2>&1
+0 2 * * * /opt/iot-edge-cloud/scripts/backup.sh >> /opt/iot-edge-cloud/backups/backup.log 2>&1

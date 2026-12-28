@@ -58,7 +58,6 @@ class SensorNodeThread(threading.Thread):
     def _next_reading(self) -> tuple[float, int]:
         self.spike_countdown -= 1
         if self.spike_countdown <= 0:
-            # Simulasi lonjakan suhu >= 30.0 C untuk menguji deteksi anomali & histeresis
             suhu = round(random.uniform(30.2, 33.8), 1)
             self.spike_countdown = random.randint(5, 10)
         else:
@@ -115,8 +114,6 @@ class SensorNodeThread(threading.Thread):
 
         client.loop_start()
         self.connected.wait(timeout=10.0)
-
-        # Stagger awal agar tidak burst bersamaan
         self.stop_event.wait(random.uniform(0.1, min(1.5, self.interval_sec)))
 
         while not self.stop_event.is_set():
@@ -124,18 +121,21 @@ class SensorNodeThread(threading.Thread):
                 self.seq += 1
                 suhu, kelembapan = self._next_reading()
                 ts_ms = int(time.time() * 1000)
-                payload_obj = {
-                    "node_id": self.node_id,
-                    "seq": self.seq,
-                    "ts": ts_ms,
-                    "suhu": suhu,
-                    "kelembapan": kelembapan,
-                }
-                payload_str = json.dumps(payload_obj, separators=(",", ":"))
-                if self.mode == "edge":
-                    topic = f"kel4/rs01/{self.node_id}/telemetri"
-                else:
-                    topic = f"kel4/cloud/rs01/{self.node_id}/telemetri"
+                payload_str = json.dumps(
+                    {
+                        "node_id": self.node_id,
+                        "seq": self.seq,
+                        "ts": ts_ms,
+                        "suhu": suhu,
+                        "kelembapan": kelembapan,
+                    },
+                    separators=(",", ":"),
+                )
+                topic = (
+                    f"kel4/rs01/{self.node_id}/telemetri"
+                    if self.mode == "edge"
+                    else f"kel4/cloud/rs01/{self.node_id}/telemetri"
+                )
 
                 info = client.publish(topic, payload_str, qos=1)
                 if info.rc == mqtt.MQTT_ERR_SUCCESS:
@@ -160,28 +160,16 @@ class SensorNodeThread(threading.Thread):
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(
-        description="Multi-sensor MQTT TLS 1.3 Simulator (Kelompok 4 - Edge vs Cloud-Only)"
-    )
-    parser.add_argument(
-        "--sensors",
-        type=int,
-        default=10,
-        help="Jumlah node sensor virtual (umumnya 10, 50, atau 100)",
-    )
-    parser.add_argument(
-        "--mode",
-        choices=["edge", "cloud-only"],
-        default="edge",
-        help="Mode pengiriman: 'edge' (port 8883) atau 'cloud-only' (port 8884)",
-    )
-    parser.add_argument("--host", default="localhost", help="Hostname/IP broker MQTT")
-    parser.add_argument("--port", type=int, default=None, help="Port TLS broker (default: 8883 edge, 8884 cloud-only)")
-    parser.add_argument("--username", default="sim_client", help="Username MQTT")
-    parser.add_argument("--password", default="sim_client_pass", help="Password MQTT")
-    parser.add_argument("--cafile", default=None, help="Path file ca.crt")
-    parser.add_argument("--interval", type=float, default=5.0, help="Interval baca sensor (detik, default 5.0)")
-    parser.add_argument("--duration", type=int, default=0, help="Durasi simulasi dalam detik (0 = sampai Ctrl+C)")
+    parser = argparse.ArgumentParser(description="Multi-sensor MQTT simulator")
+    parser.add_argument("--sensors", type=int, default=10, help="Jumlah sensor (10, 50, 100)")
+    parser.add_argument("--mode", choices=["edge", "cloud-only"], default="edge")
+    parser.add_argument("--host", default="localhost")
+    parser.add_argument("--port", type=int, default=None)
+    parser.add_argument("--username", default="sim_client")
+    parser.add_argument("--password", default="sim_client_pass")
+    parser.add_argument("--cafile", default=None)
+    parser.add_argument("--interval", type=float, default=5.0)
+    parser.add_argument("--duration", type=int, default=0)
     return parser.parse_args()
 
 
@@ -196,13 +184,12 @@ def main():
         cafile = str(ROOT_DIR / "cloud" / "mosquitto" / "certs" / "ca.crt")
 
     if not Path(cafile).exists():
-        log.error("CA cert tidak ditemukan di %s. Jalankan scripts/gen_certs.sh terlebih dahulu.", cafile)
+        log.error("CA cert tidak ditemukan: %s", cafile)
         sys.exit(1)
 
     stop_event = threading.Event()
 
     def handle_sig(*_args):
-        log.info("Menerima sinyal berhenti, menutup semua sensor...")
         stop_event.set()
 
     signal.signal(signal.SIGINT, handle_sig)
@@ -212,7 +199,7 @@ def main():
     stats = {"sent": 0, "puback": 0, "bytes": 0, "anomalies": 0}
 
     log.info(
-        "Memulai simulator: sensors=%d | mode=%s | target=%s:%d (TLS 1.3, QoS 1) | interval=%.1fs | duration=%ds",
+        "Mulai simulator: sensors=%d mode=%s target=%s:%d interval=%.1fs duration=%ds",
         args.sensors,
         args.mode,
         args.host,
@@ -251,7 +238,7 @@ def main():
             last_report = now
             with stats_lock:
                 log.info(
-                    "Progress %.0fs | sent=%d | puback=%d | anomalies=%d | payload_bytes=%d",
+                    "Progress %.0fs | sent=%d | puback=%d | anomalies=%d | bytes=%d",
                     elapsed,
                     stats["sent"],
                     stats["puback"],
@@ -265,7 +252,7 @@ def main():
 
     total_time = time.monotonic() - start_time
     log.info(
-        "Simulator selesai (%.1fs): sent=%d | puback=%d | anomalies=%d | total_bytes=%d",
+        "Selesai (%.1fs): sent=%d | puback=%d | anomalies=%d | bytes=%d",
         total_time,
         stats["sent"],
         stats["puback"],

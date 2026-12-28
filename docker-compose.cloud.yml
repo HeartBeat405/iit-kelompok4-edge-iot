@@ -6,8 +6,6 @@ services:
     container_name: mosquitto-cloud
     restart: unless-stopped
     ports:
-      # Hanya port TLS eksternal yang dipetakan (8884 host -> 8883 container)
-      # Port 1883 internal TIDAK dipetakan ke host
       - "8884:8883"
     volumes:
       - ./cloud/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro

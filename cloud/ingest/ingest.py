@@ -60,7 +60,7 @@ class CloudIngestDB:
         self.conn = sqlite3.connect(db_path, check_same_thread=False)
         self.conn.executescript(SCHEMA_SQL)
         self.conn.commit()
-        log.info("Cloud SQLite database siap di %s", db_path)
+        log.info("Cloud SQLite siap di %s", db_path)
 
     def insert_idempotent(self, row: tuple) -> bool:
         with self.lock:
@@ -100,7 +100,7 @@ class CloudIngestService:
 
     def _on_connect(self, client, userdata, flags, reason_code, properties):
         if reason_code == 0:
-            log.info("Terhubung ke mosquitto-cloud (%s:%d). Subscribe kel4/cloud/rs01/# (QoS 1)", MQTT_HOST, MQTT_PORT)
+            log.info("Terhubung ke mosquitto-cloud (%s:%d)", MQTT_HOST, MQTT_PORT)
             client.subscribe("kel4/cloud/rs01/#", qos=1)
         else:
             log.error("Gagal konek ke mosquitto-cloud: %s", reason_code)
@@ -117,7 +117,6 @@ class CloudIngestService:
             log.warning("Payload JSON tidak valid pada %s: %s", topic, exc)
             return
 
-        # Format topik: kel4/cloud/rs01/<node_id>/<jenis_pesan>
         parts = topic.split("/")
         topic_node = parts[3] if len(parts) >= 5 else "unknown"
         topic_jenis = parts[4] if len(parts) >= 5 else "unknown"
@@ -128,7 +127,7 @@ class CloudIngestService:
             seq = int(data["seq"])
             ts = int(data.get("ts", int(time.time() * 1000)))
         except (KeyError, TypeError, ValueError) as exc:
-            log.warning("Field wajib seq/ts tidak valid pada %s: %s", topic, exc)
+            log.warning("Field seq/ts tidak valid pada %s: %s", topic, exc)
             return
 
         ts_sec = ts // 1000 if ts > 10_000_000_000 else ts
@@ -163,7 +162,7 @@ class CloudIngestService:
         if inserted:
             log.info("Ingest OK [node=%s jenis=%s seq=%d suhu_avg=%s]", node_id, jenis_pesan, seq, suhu_avg)
         else:
-            log.info("Duplikat diabaikan (idempoten) [node=%s jenis=%s seq=%d]", node_id, jenis_pesan, seq)
+            log.info("Duplikat diabaikan [node=%s jenis=%s seq=%d]", node_id, jenis_pesan, seq)
 
     def start(self):
         while not self.stop_event.is_set():
@@ -178,7 +177,6 @@ class CloudIngestService:
         while not self.stop_event.is_set():
             time.sleep(0.5)
 
-        log.info("Menghentikan cloud-ingest...")
         self.client.loop_stop()
         self.client.disconnect()
         self.db.close()

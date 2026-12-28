@@ -19,7 +19,6 @@ logging.basicConfig(
 )
 log = logging.getLogger("edge-service")
 
-# Konfigurasi operasional (default sesuai spesifikasi Kelompok 4)
 EDGE_MQTT_HOST = os.getenv("EDGE_MQTT_HOST", "mosquitto-edge")
 EDGE_MQTT_PORT = int(os.getenv("EDGE_MQTT_PORT", "1883"))
 EDGE_MQTT_USER = os.getenv("EDGE_MQTT_USER", "edge_svc")
@@ -36,7 +35,7 @@ MQTT_KEEPALIVE = int(os.getenv("MQTT_KEEPALIVE", "30"))
 AGG_WINDOW_SEC = int(os.getenv("AGG_WINDOW_SEC", "60"))
 ANOMALY_THRESHOLD = float(os.getenv("ANOMALY_THRESHOLD", "30.0"))
 HYSTERESIS = float(os.getenv("HYSTERESIS", "1.0"))
-CLEAR_THRESHOLD = ANOMALY_THRESHOLD - HYSTERESIS  # < 29.0 C
+CLEAR_THRESHOLD = ANOMALY_THRESHOLD - HYSTERESIS
 HEALTH_CHECK_SEC = int(os.getenv("HEALTH_CHECK_SEC", "10"))
 RESYNC_BATCH_SIZE = int(os.getenv("RESYNC_BATCH_SIZE", "50"))
 RESYNC_DELAY_MS = int(os.getenv("RESYNC_DELAY_MS", "200"))
@@ -118,20 +117,17 @@ class EdgeService:
         self.stop_event = threading.Event()
         self.db = EdgeBufferDB(DB_PATH)
 
-        # State agregasi dan alarm per node
         self.agg_lock = threading.Lock()
         self.samples: dict[str, list[dict]] = defaultdict(list)
         self.alarm_active: dict[str, bool] = defaultdict(bool)
         self.summary_seq: dict[str, int] = defaultdict(int, self.db.get_max_seq("ringkasan"))
         self.anomaly_seq: dict[str, int] = defaultdict(int, self.db.get_max_seq("anomali"))
 
-        # State koneksi cloud & tracking PUBACK QoS 1
         self.cloud_connected = threading.Event()
         self.inflight_lock = threading.Lock()
         self.mid_to_row: dict[int, tuple[int, str, str, int]] = {}
         self.row_in_flight: set[int] = set()
 
-        # Setup Edge MQTT client
         self.edge_client = mqtt.Client(
             callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
             client_id="edge_service_local",
@@ -142,7 +138,6 @@ class EdgeService:
         self.edge_client.on_disconnect = self._on_edge_disconnect
         self.edge_client.on_message = self._on_edge_message
 
-        # Setup Cloud MQTT client (TLS 1.3)
         self.cloud_client = mqtt.Client(
             callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
             client_id="edge_service_cloud_uplink",
@@ -157,7 +152,6 @@ class EdgeService:
         self.cloud_client.on_disconnect = self._on_cloud_disconnect
         self.cloud_client.on_publish = self._on_cloud_publish
 
-    # --- Edge MQTT callbacks ---
     def _on_edge_connect(self, client, userdata, flags, reason_code, properties):
         if reason_code == 0:
             log.info("Terhubung ke mosquitto-edge (%s:%d)", EDGE_MQTT_HOST, EDGE_MQTT_PORT)
@@ -191,7 +185,6 @@ class EdgeService:
         suhu = float(data["suhu"])
         kelembapan = float(data["kelembapan"])
 
-        # Simpan ke buffer jendela agregasi 60 detik
         with self.agg_lock:
             self.samples[node_id].append(
                 {"seq": seq, "ts": ts, "suhu": suhu, "kelembapan": kelembapan}
@@ -220,7 +213,6 @@ class EdgeService:
     def _evaluate_threshold(self, node_id: str, tele_seq: int, ts: int, suhu: float, kelembapan: float) -> None:
         active = self.alarm_active[node_id]
 
-        # Pemicu anomali >= 30.0 C
         if suhu >= ANOMALY_THRESHOLD:
             if not active:
                 self.alarm_active[node_id] = True
@@ -237,7 +229,6 @@ class EdgeService:
                 self.edge_client.publish(f"kel4/rs01/{node_id}/alarm", alarm_payload, qos=1)
                 log.warning("[ALARM_ON] node=%s suhu=%.2f C (>= %.1f C)", node_id, suhu, ANOMALY_THRESHOLD)
 
-            # Kirim event anomali ke cloud segera (melalui SQLite buffer_queue)
             self.anomaly_seq[node_id] += 1
             aseq = self.anomaly_seq[node_id]
             anom_topic = f"kel4/cloud/rs01/{node_id}/anomali"
@@ -255,7 +246,6 @@ class EdgeService:
             )
             self._enqueue_and_try_publish(node_id, "anomali", aseq, anom_topic, anom_payload)
 
-        # Histeresis 1.0 C: alarm padam hanya jika suhu < 29.0 C
         elif active and suhu < CLEAR_THRESHOLD:
             self.alarm_active[node_id] = False
             clear_payload = json.dumps(
@@ -271,7 +261,6 @@ class EdgeService:
             self.edge_client.publish(f"kel4/rs01/{node_id}/alarm", clear_payload, qos=1)
             log.info("[ALARM_OFF] node=%s suhu=%.2f C (< %.1f C)", node_id, suhu, CLEAR_THRESHOLD)
 
-    # --- Cloud MQTT callbacks ---
     def _on_cloud_connect(self, client, userdata, flags, reason_code, properties):
         if reason_code == 0:
             self.cloud_connected.set()
@@ -287,13 +276,13 @@ class EdgeService:
             self.mid_to_row.clear()
             self.row_in_flight.clear()
         log.warning(
-            "Koneksi mosquitto-cloud terputus (rc=%s). %d pesan in-flight dikembalikan ke antrean 'pending'.",
+            "Koneksi mosquitto-cloud terputus (rc=%s), %d pesan kembali ke antrean pending",
             reason_code,
             cleared,
         )
 
     def _on_cloud_publish(self, client, userdata, mid, reason_code, properties):
-        # Update status -> 'synced' HANYA setelah PUBACK QoS 1 diterima!
+        # Mark synced only after QoS 1 PUBACK arrives
         with self.inflight_lock:
             meta = self.mid_to_row.pop(mid, None)
             if meta is not None:
@@ -302,15 +291,14 @@ class EdgeService:
             else:
                 return
         self.db.mark_synced(row_id)
-        log.info("PUBACK QoS 1 diterima -> synced [id=%d node=%s jenis=%s seq=%d]", row_id, node_id, jenis_pesan, seq)
+        log.info("PUBACK QoS 1 -> synced [id=%d node=%s jenis=%s seq=%d]", row_id, node_id, jenis_pesan, seq)
 
-    # --- Store-and-forward helper ---
     def _enqueue_and_try_publish(self, node_id: str, jenis_pesan: str, seq: int, topic: str, payload: str) -> None:
         row_id = self.db.enqueue(node_id, jenis_pesan, seq, topic, payload)
         if row_id is None:
             return
         if not self.cloud_connected.is_set():
-            log.info("Cloud terputus -> simpan buffer_queue sebagai 'pending' [id=%d node=%s jenis=%s seq=%d]",
+            log.info("Cloud offline -> pending [id=%d node=%s jenis=%s seq=%d]",
                      row_id, node_id, jenis_pesan, seq)
             return
         self._publish_buffered_row(row_id, node_id, jenis_pesan, seq, topic, payload)
@@ -330,12 +318,11 @@ class EdgeService:
             with self.inflight_lock:
                 self.row_in_flight.discard(row_id)
             self.cloud_connected.clear()
-            log.warning("Publish ke cloud gagal (rc=%s), tetap 'pending' [id=%d]", info.rc, row_id)
+            log.warning("Publish cloud gagal (rc=%s), tetap pending [id=%d]", info.rc, row_id)
             return False
 
-    # --- Worker threads ---
     def _aggregation_loop(self) -> None:
-        log.info("Worker agregasi dimulai (jendela=%d detik)", AGG_WINDOW_SEC)
+        log.info("Worker agregasi dimulai (window=%ds)", AGG_WINDOW_SEC)
         while not self.stop_event.wait(AGG_WINDOW_SEC):
             with self.agg_lock:
                 snapshot = {nid: list(vals) for nid, vals in self.samples.items() if vals}
@@ -384,7 +371,7 @@ class EdgeService:
             now = time.monotonic()
             if not self.cloud_connected.is_set() and (now - last_health >= HEALTH_CHECK_SEC):
                 last_health = now
-                log.info("Cloud health-check: mencoba reconnect ke %s:%d...", CLOUD_MQTT_HOST, CLOUD_MQTT_PORT)
+                log.info("Reconnect ke %s:%d...", CLOUD_MQTT_HOST, CLOUD_MQTT_PORT)
                 try:
                     self.cloud_client.reconnect()
                 except Exception as exc:
@@ -395,7 +382,7 @@ class EdgeService:
                     exclude = set(self.row_in_flight)
                 pending_rows = self.db.fetch_pending_batch(RESYNC_BATCH_SIZE, exclude)
                 if pending_rows:
-                    log.info("RESYNC batch: mengirim %d pesan 'pending' berurutan per seq...", len(pending_rows))
+                    log.info("RESYNC batch: %d pesan pending", len(pending_rows))
                     for row in pending_rows:
                         if self.stop_event.is_set() or not self.cloud_connected.is_set():
                             break
@@ -412,7 +399,6 @@ class EdgeService:
             self.stop_event.wait(1.0)
 
     def start(self) -> None:
-        # Konek ke Edge Broker (retry sampai berhasil)
         while not self.stop_event.is_set():
             try:
                 self.edge_client.connect(EDGE_MQTT_HOST, EDGE_MQTT_PORT, keepalive=MQTT_KEEPALIVE)
@@ -423,7 +409,6 @@ class EdgeService:
 
         self.edge_client.loop_start()
 
-        # Konek ke Cloud Broker (non-blocking; jika putus tetap jalan dalam mode offline buffer)
         try:
             self.cloud_client.connect_async(CLOUD_MQTT_HOST, CLOUD_MQTT_PORT, keepalive=MQTT_KEEPALIVE)
         except Exception as exc:
@@ -438,7 +423,6 @@ class EdgeService:
         while not self.stop_event.is_set():
             time.sleep(0.5)
 
-        log.info("Menghentikan edge-service...")
         self.edge_client.loop_stop()
         self.edge_client.disconnect()
         self.cloud_client.loop_stop()

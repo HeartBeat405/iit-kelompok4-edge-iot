@@ -13,7 +13,7 @@ trap 'rm -rf "${TMP_CA_DIR}"' EXIT
 rm -rf "${TMP_CA_DIR}"
 mkdir -p "${TMP_CA_DIR}" "${EDGE_CERTS}" "${CLOUD_CERTS}"
 
-echo "[1/4] Generating Root CA (RSA 4096, SHA-256, 10 years)..."
+echo "[1/4] Generating Root CA..."
 openssl genrsa -out "${TMP_CA_DIR}/ca.key" 4096
 cat > "${TMP_CA_DIR}/ca.cnf" <<EOF
 [req]
@@ -47,7 +47,6 @@ generate_server_cert() {
   local cn="$2"
   local san="$3"
 
-  echo "      -> Generating server certificate for ${cn}..."
   openssl genrsa -out "${target_dir}/server.key" 2048
 
   cat > "${TMP_CA_DIR}/${cn}.cnf" <<EOF
@@ -86,33 +85,28 @@ EOF
   chmod 644 "${target_dir}/ca.crt" "${target_dir}/server.crt" "${target_dir}/server.key"
 }
 
-echo "[2/4] Generating TLS 1.3 server certificates for mosquitto-edge and mosquitto-cloud..."
+echo "[2/4] Generating server certs..."
 generate_server_cert "${EDGE_CERTS}" "mosquitto-edge" "DNS:mosquitto-edge,DNS:localhost,IP:127.0.0.1"
 generate_server_cert "${CLOUD_CERTS}" "mosquitto-cloud" "DNS:mosquitto-cloud,DNS:localhost,IP:127.0.0.1"
 
 generate_passwd_file() {
   local passwd_file="$1"
   shift
-  # Remaining args are "user:password" pairs
   : > "${passwd_file}"
 
   if command -v mosquitto_passwd >/dev/null 2>&1; then
     for pair in "$@"; do
-      local user="${pair%%:*}"
-      local pass="${pair#*:}"
-      mosquitto_passwd -b "${passwd_file}" "${user}" "${pass}"
+      mosquitto_passwd -b "${passwd_file}" "${pair%%:*}" "${pair#*:}"
     done
   elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
     local mount_dir
     mount_dir="$(dirname "${passwd_file}")"
     for pair in "$@"; do
-      local user="${pair%%:*}"
-      local pass="${pair#*:}"
       docker run --rm -v "${mount_dir}:/work" eclipse-mosquitto:2 \
-        mosquitto_passwd -b /work/passwd "${user}" "${pass}"
+        mosquitto_passwd -b /work/passwd "${pair%%:*}" "${pair#*:}"
     done
   else
-    # Fallback: generate native Mosquitto 2.x PBKDF2-SHA512 ($7$101$<b64_salt>$<b64_dk>) hashes via Python
+    # Fallback to Mosquitto 2.x PBKDF2-SHA512 format ($7$101$salt$dk)
     local py_cmd=""
     if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then
       py_cmd="python3"
@@ -121,7 +115,7 @@ generate_passwd_file() {
     elif command -v python >/dev/null 2>&1 && python --version >/dev/null 2>&1; then
       py_cmd="python"
     else
-      echo "ERROR: Neither mosquitto_passwd, docker, nor python is available to hash passwords." >&2
+      echo "mosquitto_passwd, docker, or python is required" >&2
       exit 1
     fi
 
@@ -137,9 +131,7 @@ for pair in pairs:
     user, pw = pair.split(":", 1)
     salt = os.urandom(12)
     dk = hashlib.pbkdf2_hmac("sha512", pw.encode("utf-8"), salt, iterations)
-    b64_salt = base64.b64encode(salt).decode("ascii")
-    b64_dk = base64.b64encode(dk).decode("ascii")
-    lines.append(f"{user}:$7${iterations}${b64_salt}${b64_dk}\n")
+    lines.append(f"{user}:$7${iterations}${base64.b64encode(salt).decode()}${base64.b64encode(dk).decode()}\n")
 
 with open(passwd_file, "w", encoding="utf-8", newline="\n") as f:
     f.writelines(lines)
@@ -149,21 +141,17 @@ PYEOF
   chmod 644 "${passwd_file}"
 }
 
-echo "[3/4] Generating Mosquitto password file for Edge Broker..."
+echo "[3/4] Writing edge passwd..."
 generate_passwd_file "${EDGE_DIR}/passwd" \
   "node_esp32_01:esp32_01_pass" \
   "sim_client:sim_client_pass" \
   "edge_svc:edge_svc_pass" \
   "monitor:monitor_pass"
 
-echo "[4/4] Generating Mosquitto password file for Cloud Broker..."
+echo "[4/4] Writing cloud passwd..."
 generate_passwd_file "${CLOUD_DIR}/passwd" \
   "edge_svc:edge_svc_pass" \
   "cloud_ingest:cloud_ingest_pass" \
   "sim_client:sim_client_pass"
 
-echo "Done! Certificates and password files generated:"
-echo "  - ${EDGE_CERTS}/{ca.crt,server.crt,server.key}"
-echo "  - ${EDGE_DIR}/passwd"
-echo "  - ${CLOUD_CERTS}/{ca.crt,server.crt,server.key}"
-echo "  - ${CLOUD_DIR}/passwd"
+echo "Done."

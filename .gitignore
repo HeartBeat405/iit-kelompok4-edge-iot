@@ -1,28 +1,26 @@
-# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 
-# Generated certs & credentials (regenerate via scripts/gen_certs.sh)
-edge/mosquitto/certs/*.key
+*.key
+passwd
 edge/mosquitto/certs/*.crt
 edge/mosquitto/certs/*.csr
 edge/mosquitto/certs/*.srl
 edge/mosquitto/passwd
-cloud/mosquitto/certs/*.key
 cloud/mosquitto/certs/*.crt
 cloud/mosquitto/certs/*.csr
 cloud/mosquitto/certs/*.srl
 cloud/mosquitto/passwd
 
-# Databases & backups
+firmware/esp32c3_dht11/secrets.h
+
 *.db
 *.db-shm
 *.db-wal
 backups/
 
-# OS / IDE
 .DS_Store
 Thumbs.db
 .vscode/
