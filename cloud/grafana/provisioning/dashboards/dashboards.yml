@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: 'Kelompok 4 IoT Dashboards'
+    orgId: 1
+    folder: 'IoT Edge-Cloud'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 15
+    options:
+      path: /etc/grafana/provisioning/dashboards

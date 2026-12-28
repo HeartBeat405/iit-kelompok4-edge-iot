@@ -1,0 +1,172 @@
+{
+  "uid": "kel4-iot-monitoring",
+  "title": "Kelompok 4 - Pemantauan Suhu & Kelembapan Ruangan (Edge-Cloud MQTT)",
+  "tags": ["iot", "mqtt", "edge-cloud", "kelompok-4"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Suhu Rata-rata Terkini (°C)",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 29 },
+              { "color": "red", "value": 30 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "rawQueryText": "SELECT ROUND(AVG(COALESCE(suhu_avg, suhu)), 2) AS suhu_avg FROM cloud_messages WHERE ts_sec >= strftime('%s', 'now') - 300;"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Kelembapan Rata-rata Terkini (%)",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null },
+              { "color": "green", "value": 40 },
+              { "color": "orange", "value": 80 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "rawQueryText": "SELECT ROUND(AVG(COALESCE(kelembapan_avg, kelembapan)), 1) AS kelembapan_avg FROM cloud_messages WHERE ts_sec >= strftime('%s', 'now') - 300;"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Total Anomali (>= 30.0 °C)",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 1 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "rawQueryText": "SELECT COUNT(*) AS total_anomali FROM cloud_messages WHERE jenis_pesan = 'anomali';"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Jumlah Node Aktif",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "rawQueryText": "SELECT COUNT(DISTINCT node_id) AS node_aktif FROM cloud_messages;"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Grafik Suhu Ruangan (°C) - Ambang Anomali 30.0 °C",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 4 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "custom": {
+            "thresholdsStyle": { "mode": "line" }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 30 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "time series",
+          "timeColumns": ["time"],
+          "rawQueryText": "SELECT ts_sec AS time, node_id, COALESCE(suhu_avg, suhu) AS suhu FROM cloud_messages WHERE ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 ORDER BY ts_sec ASC;"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Grafik Kelembapan Ruangan (%)",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 4 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "time series",
+          "timeColumns": ["time"],
+          "rawQueryText": "SELECT ts_sec AS time, node_id, COALESCE(kelembapan_avg, kelembapan) AS kelembapan FROM cloud_messages WHERE ts_sec >= $__from / 1000 AND ts_sec <= $__to / 1000 ORDER BY ts_sec ASC;"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Riwayat Anomali Suhu (>= 30.0 °C)",
+      "datasource": { "type": "frser-sqlite-datasource", "uid": "sqlite-iot" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 13 },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "rawQueryText": "SELECT datetime(ts_sec, 'unixepoch', 'localtime') AS waktu, node_id, seq, suhu, kelembapan, status_alarm FROM cloud_messages WHERE jenis_pesan = 'anomali' ORDER BY ts_sec DESC, id DESC LIMIT 100;"
+        }
+      ]
+    }
+  ]
+}

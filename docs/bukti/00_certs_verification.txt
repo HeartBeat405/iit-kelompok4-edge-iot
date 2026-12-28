@@ -1,0 +1,12 @@
+﻿subject=C=ID, ST=Jakarta, L=Jakarta, O=Kelompok4-IoT, OU=MQTT-Broker, CN=mosquitto-edge
+issuer=C=ID, ST=Jakarta, L=Jakarta, O=Kelompok4-IoT, OU=PKI, CN=Kel4-IoT-Root-CA
+notBefore=Dec 28 02:25:37 2026 GMT
+notAfter=Apr  1 02:25:37 2029 GMT
+X509v3 Subject Alternative Name: 
+    DNS:mosquitto-edge, DNS:localhost, IP Address:127.0.0.1
+subject=C=ID, ST=Jakarta, L=Jakarta, O=Kelompok4-IoT, OU=MQTT-Broker, CN=mosquitto-cloud
+issuer=C=ID, ST=Jakarta, L=Jakarta, O=Kelompok4-IoT, OU=PKI, CN=Kel4-IoT-Root-CA
+notBefore=Dec 28 02:25:38 2026 GMT
+notAfter=Apr  1 02:25:38 2029 GMT
+X509v3 Subject Alternative Name: 
+    DNS:mosquitto-cloud, DNS:localhost, IP Address:127.0.0.1

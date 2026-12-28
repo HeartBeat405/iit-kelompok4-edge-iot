@@ -1,0 +1,72 @@
+name: iot-kel4-cloud
+
+services:
+  mosquitto-cloud:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto-cloud
+    restart: unless-stopped
+    ports:
+      # Hanya port TLS eksternal yang dipetakan (8884 host -> 8883 container)
+      # Port 1883 internal TIDAK dipetakan ke host
+      - "8884:8883"
+    volumes:
+      - ./cloud/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./cloud/mosquitto/acl.conf:/mosquitto/config/acl.conf:ro
+      - ./cloud/mosquitto/passwd:/mosquitto/config/passwd:ro
+      - ./cloud/mosquitto/certs:/mosquitto/certs:ro
+      - mosquitto_cloud_data:/mosquitto/data
+    networks:
+      - cloud_net
+      - iot_wan_net
+
+  cloud-ingest:
+    build:
+      context: ./cloud/ingest
+    container_name: cloud-ingest
+    restart: unless-stopped
+    depends_on:
+      - mosquitto-cloud
+    environment:
+      - MQTT_HOST=mosquitto-cloud
+      - MQTT_PORT=1883
+      - MQTT_USER=cloud_ingest
+      - MQTT_PASS=cloud_ingest_pass
+      - MQTT_KEEPALIVE=30
+      - DB_PATH=/data/cloud_iot.db
+    volumes:
+      - cloud_db_data:/data
+    networks:
+      - cloud_net
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: grafana
+    restart: unless-stopped
+    depends_on:
+      - cloud-ingest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_INSTALL_PLUGINS=frser-sqlite-datasource
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/iot_dashboard.json
+    volumes:
+      - ./cloud/grafana/provisioning:/etc/grafana/provisioning:ro
+      - cloud_db_data:/data:ro
+      - grafana_data:/var/lib/grafana
+    networks:
+      - cloud_net
+
+volumes:
+  mosquitto_cloud_data:
+  cloud_db_data:
+  grafana_data:
+
+networks:
+  cloud_net:
+    driver: bridge
+  iot_wan_net:
+    name: iot_wan_net
+    driver: bridge

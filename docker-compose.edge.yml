@@ -1,0 +1,78 @@
+name: iot-kel4-edge
+
+services:
+  mosquitto-edge:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto-edge
+    restart: unless-stopped
+    ports:
+      # Hanya port TLS eksternal yang dipetakan (8883 host -> 8883 container)
+      # Port 1883 internal TIDAK dipetakan ke host
+      - "8883:8883"
+    volumes:
+      - ./edge/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./edge/mosquitto/acl.conf:/mosquitto/config/acl.conf:ro
+      - ./edge/mosquitto/passwd:/mosquitto/config/passwd:ro
+      - ./edge/mosquitto/certs:/mosquitto/certs:ro
+      - mosquitto_edge_data:/mosquitto/data
+    networks:
+      - edge_net
+
+  edge-service:
+    build:
+      context: ./edge/edge_service
+    container_name: edge-service
+    restart: unless-stopped
+    depends_on:
+      - mosquitto-edge
+    environment:
+      - EDGE_MQTT_HOST=mosquitto-edge
+      - EDGE_MQTT_PORT=1883
+      - EDGE_MQTT_USER=edge_svc
+      - EDGE_MQTT_PASS=edge_svc_pass
+      - CLOUD_MQTT_HOST=mosquitto-cloud
+      - CLOUD_MQTT_PORT=8883
+      - CLOUD_MQTT_USER=edge_svc
+      - CLOUD_MQTT_PASS=edge_svc_pass
+      - CLOUD_CA_CERT=/certs/ca.crt
+      - MQTT_KEEPALIVE=30
+      - AGG_WINDOW_SEC=60
+      - ANOMALY_THRESHOLD=30.0
+      - HYSTERESIS=1.0
+      - HEALTH_CHECK_SEC=10
+      - RESYNC_BATCH_SIZE=50
+      - RESYNC_DELAY_MS=200
+      - DB_PATH=/data/edge_buffer.db
+    volumes:
+      - edge_db_data:/data
+      - ./cloud/mosquitto/certs/ca.crt:/certs/ca.crt:ro
+    networks:
+      - edge_net
+      - iot_wan_net
+
+  edge-monitor:
+    build:
+      context: ./edge/monitor
+    container_name: edge-monitor
+    restart: unless-stopped
+    depends_on:
+      - mosquitto-edge
+    environment:
+      - EDGE_MQTT_HOST=mosquitto-edge
+      - EDGE_MQTT_PORT=1883
+      - EDGE_MQTT_USER=monitor
+      - EDGE_MQTT_PASS=monitor_pass
+      - MQTT_KEEPALIVE=30
+    networks:
+      - edge_net
+
+volumes:
+  mosquitto_edge_data:
+  edge_db_data:
+
+networks:
+  edge_net:
+    driver: bridge
+  iot_wan_net:
+    name: iot_wan_net
+    external: true
