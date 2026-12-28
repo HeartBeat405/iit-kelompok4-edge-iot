@@ -1,88 +1,4 @@
-﻿2026-12-28T06:28:20: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
-
-2026-12-28T06:28:20: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
-
-2026-12-28T06:28:20: Plugin builtin-security has registered to receive 'basic-auth' events.
-2026-12-28T06:28:20: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
-To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
-
-2026-12-28T06:28:20: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
-
-2026-12-28T06:28:20: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
-
-2026-12-28T06:28:20: Plugin builtin-security has registered to receive 'acl-check' events.
-2026-12-28T06:28:20: Opening ipv4 listen socket on port 1883.
-2026-12-28T06:28:20: Opening ipv6 listen socket on port 1883.
-2026-12-28T06:28:20: Opening ipv4 listen socket on port 1883.
-2026-12-28T06:28:20: Error: Address in use
-2026-12-28T06:28:20: mosquitto version 2.1.4 terminating
-2026-12-28T06:28:20: Saving in-memory database to /mosquitto/data//mosquitto.db.
-2026-12-28T06:28:24: mosquitto version 2.1.4 starting
-docker.exe : 2026-12-28T06:28:24: Creating default listener due to 'max_connections' option.
-At line:5 char:1
-+ & $docker logs --tail 250 mosquitto-edge 2>&1 | Out-File -Encoding ut ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (2026-12-28T06:2...ctions' option.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-2026-12-28T06:28:24: It is best practice to define a 'listener' first. Using the 'max_connections' option without a 
-listener will be disabled in the future.
-2026-12-28T06:28:24: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
-2026-12-28T06:28:24: Info: running mosquitto as user: mosquitto.
-2026-12-28T06:28:24: Restored 0 base messages
-2026-12-28T06:28:24: Restored 0 retained messages
-2026-12-28T06:28:24: Restored 0 clients
-2026-12-28T06:28:24: Restored 0 subscriptions
-2026-12-28T06:28:24: Restored 0 client messages
-2026-12-28T06:28:24: Config loaded from /mosquitto/config/mosquitto.conf.
-2026-12-28T06:28:24: Bridge support available.
-2026-12-28T06:28:24: Persistence support available.
-2026-12-28T06:28:24: TLS support available.
-2026-12-28T06:28:24: TLS-PSK support available.
-2026-12-28T06:28:24: Websockets support available.
-2026-12-28T06:28:24: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
-To fix this, use `chmod 0700 /mosquitto/config/passwd`.
-
-2026-12-28T06:28:24: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
-
-2026-12-28T06:28:24: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
-
-2026-12-28T06:28:24: Plugin builtin-security has registered to receive 'basic-auth' events.
-2026-12-28T06:28:24: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
-To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
-
-2026-12-28T06:28:24: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
-
-2026-12-28T06:28:24: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
-
-2026-12-28T06:28:24: Plugin builtin-security has registered to receive 'acl-check' events.
-2026-12-28T06:28:24: Opening ipv4 listen socket on port 1883.
-2026-12-28T06:28:24: Opening ipv6 listen socket on port 1883.
-2026-12-28T06:28:24: Opening ipv4 listen socket on port 1883.
-2026-12-28T06:28:24: Error: Address in use
-2026-12-28T06:28:24: mosquitto version 2.1.4 terminating
-2026-12-28T06:28:24: Saving in-memory database to /mosquitto/data//mosquitto.db.
-2026-12-28T06:28:31: Creating default listener due to 'max_connections' option.
-2026-12-28T06:28:31: It is best practice to define a 'listener' first. Using the 'max_connections' option without a 
-listener will be disabled in the future.
-2026-12-28T06:28:31: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
-2026-12-28T06:28:31: Info: running mosquitto as user: mosquitto.
-2026-12-28T06:28:31: Restored 0 base messages
-2026-12-28T06:28:31: Restored 0 retained messages
-2026-12-28T06:28:31: Restored 0 clients
-2026-12-28T06:28:31: Restored 0 subscriptions
-2026-12-28T06:28:31: Restored 0 client messages
-2026-12-28T06:28:31: mosquitto version 2.1.4 starting
-2026-12-28T06:28:31: Config loaded from /mosquitto/config/mosquitto.conf.
-2026-12-28T06:28:31: Bridge support available.
-2026-12-28T06:28:31: Persistence support available.
-2026-12-28T06:28:31: TLS support available.
-2026-12-28T06:28:31: TLS-PSK support available.
-2026-12-28T06:28:31: Websockets support available.
-2026-12-28T06:28:31: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
-To fix this, use `chmod 0700 /mosquitto/config/passwd`.
-
-2026-12-28T06:28:31: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+﻿2026-12-28T06:28:31: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
 
 2026-12-28T06:28:31: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
 
@@ -101,7 +17,14 @@ To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
 2026-12-28T06:28:31: Error: Address in use
 2026-12-28T06:28:31: mosquitto version 2.1.4 terminating
 2026-12-28T06:28:31: Saving in-memory database to /mosquitto/data//mosquitto.db.
-2026-12-28T06:28:46: Creating default listener due to 'max_connections' option.
+2026-12-28T06:28:46: mosquitto version 2.1.4 starting
+docker.exe : 2026-12-28T06:28:46: Creating default listener due to 'max_connections' option.
+At line:4 char:1
++ & $docker logs --tail 250 mosquitto-edge 2>&1 | Out-File -Encoding ut ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-28T06:2...ctions' option.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
 2026-12-28T06:28:46: It is best practice to define a 'listener' first. Using the 'max_connections' option without a 
 listener will be disabled in the future.
 2026-12-28T06:28:46: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
@@ -111,7 +34,6 @@ listener will be disabled in the future.
 2026-12-28T06:28:46: Restored 0 clients
 2026-12-28T06:28:46: Restored 0 subscriptions
 2026-12-28T06:28:46: Restored 0 client messages
-2026-12-28T06:28:46: mosquitto version 2.1.4 starting
 2026-12-28T06:28:46: Config loaded from /mosquitto/config/mosquitto.conf.
 2026-12-28T06:28:46: Bridge support available.
 2026-12-28T06:28:46: Persistence support available.
@@ -137,20 +59,6 @@ To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
 2026-12-28T06:28:46: Opening ipv4 listen socket on port 1883.
 2026-12-28T06:28:46: Opening ipv6 listen socket on port 1883.
 2026-12-28T06:28:46: Opening ipv4 listen socket on port 1883.
-2026-12-28T06:29:11: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
-2026-12-28T06:29:11: Info: running mosquitto as user: mosquitto.
-2026-12-28T06:29:11: Restored 0 base messages
-2026-12-28T06:29:11: Restored 0 retained messages
-2026-12-28T06:29:11: Restored 0 clients
-2026-12-28T06:29:11: Restored 0 subscriptions
-2026-12-28T06:29:11: Restored 0 client messages
-2026-12-28T06:29:25: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
-2026-12-28T06:29:25: Info: running mosquitto as user: mosquitto.
-2026-12-28T06:29:25: Restored 0 base messages
-2026-12-28T06:29:25: Restored 0 retained messages
-2026-12-28T06:29:25: Restored 1 clients
-2026-12-28T06:29:25: Restored 2 subscriptions
-2026-12-28T06:29:25: Restored 0 client messages
 2026-12-28T06:28:46: Error: Address in use
 2026-12-28T06:28:46: mosquitto version 2.1.4 terminating
 2026-12-28T06:28:46: Saving in-memory database to /mosquitto/data//mosquitto.db.
@@ -161,6 +69,7 @@ To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
 2026-12-28T06:29:11: TLS support available.
 2026-12-28T06:29:11: TLS-PSK support available.
 2026-12-28T06:29:11: Websockets support available.
+2026-12-28T06:29:11: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
 2026-12-28T06:29:11: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
 To fix this, use `chmod 0700 /mosquitto/config/passwd`.
 
@@ -183,9 +92,22 @@ To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
 2026-12-28T06:29:17: New connection from 172.21.0.3:58547 on port 1883.
 2026-12-28T06:29:17: New client connected from 172.21.0.3:58547 as edge_monitor_local (p4, c1, k30, u'monitor').
 2026-12-28T06:29:17: New connection from 172.21.0.4:41833 on port 1883.
+2026-12-28T06:29:11: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:29:11: Restored 0 base messages
+2026-12-28T06:29:11: Restored 0 retained messages
+2026-12-28T06:29:11: Restored 0 clients
+2026-12-28T06:29:11: Restored 0 subscriptions
+2026-12-28T06:29:11: Restored 0 client messages
 2026-12-28T06:29:17: New client connected from 172.21.0.4:41833 as edge_service_local (p4, c0, k30, u'edge_svc').
+2026-12-28T06:29:25: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
 2026-12-28T06:29:25: mosquitto version 2.1.4 terminating
 2026-12-28T06:29:25: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-28T06:29:25: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:29:25: Restored 0 base messages
+2026-12-28T06:29:25: Restored 0 retained messages
+2026-12-28T06:29:25: Restored 1 clients
+2026-12-28T06:29:25: Restored 2 subscriptions
+2026-12-28T06:29:25: Restored 0 client messages
 2026-12-28T06:29:25: mosquitto version 2.1.4 starting
 2026-12-28T06:29:25: Config loaded from /mosquitto/config/mosquitto.conf.
 2026-12-28T06:29:25: Bridge support available.
@@ -233,6 +155,13 @@ To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
 2026-12-28T06:29:57: Client sim_edge_sim_002 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
 2026-12-28T06:29:57: New client connected from 172.21.0.1:44798 as sim_edge_sim_001 (p4, c1, k30, u'sim_client').
 2026-12-28T06:29:57: Client sim_edge_sim_001 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
+2026-12-28T06:51:35: Note: It is recommended to replace `message_size_limit` with `max_packet_size`.
+2026-12-28T06:51:35: Info: running mosquitto as user: mosquitto.
+2026-12-28T06:51:35: Restored 10 base messages
+2026-12-28T06:51:35: Restored 10 retained messages
+2026-12-28T06:51:35: Restored 1 clients
+2026-12-28T06:51:35: Restored 2 subscriptions
+2026-12-28T06:51:35: Restored 0 client messages
 2026-12-28T06:29:57: New client connected from 172.21.0.1:44786 as sim_edge_sim_007 (p4, c1, k30, u'sim_client').
 2026-12-28T06:29:57: Client sim_edge_sim_007 negotiated TLSv1.3 cipher TLS_AES_256_GCM_SHA384
 2026-12-28T06:29:57: New client connected from 172.21.0.1:44830 as sim_edge_sim_005 (p4, c1, k30, u'sim_client').
@@ -257,3 +186,72 @@ To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
 2026-12-28T06:31:57: Client sim_edge_sim_010 [172.21.0.1:44840] disconnected.
 2026-12-28T06:31:57: Client sim_edge_sim_004 [172.21.0.1:44854] disconnected.
 2026-12-28T06:31:57: Client sim_edge_sim_002 [172.21.0.1:44862] disconnected.
+2026-12-28T06:49:49: New connection from 172.21.0.1:38990 on port 8883.
+2026-12-28T06:49:49: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:49:49: Client 172.21.0.1 [172.21.0.1:38990] disconnected: Protocol error.
+2026-12-28T06:49:58: New connection from 172.21.0.1:47166 on port 8883.
+2026-12-28T06:49:58: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:49:58: Client 172.21.0.1 [172.21.0.1:47166] disconnected: Protocol error.
+2026-12-28T06:50:10: New connection from 172.21.0.1:58648 on port 8883.
+2026-12-28T06:50:10: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:50:10: Client 172.21.0.1 [172.21.0.1:58648] disconnected: Protocol error.
+2026-12-28T06:50:19: New connection from 172.21.0.1:55358 on port 8883.
+2026-12-28T06:50:19: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:50:19: Client 172.21.0.1 [172.21.0.1:55358] disconnected: Protocol error.
+2026-12-28T06:50:29: New connection from 172.21.0.1:39188 on port 8883.
+2026-12-28T06:50:29: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:50:29: Client 172.21.0.1 [172.21.0.1:39188] disconnected: Protocol error.
+2026-12-28T06:50:38: New connection from 172.21.0.1:41906 on port 8883.
+2026-12-28T06:50:38: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:50:38: Client 172.21.0.1 [172.21.0.1:41906] disconnected: Protocol error.
+2026-12-28T06:50:50: New connection from 172.21.0.1:36578 on port 8883.
+2026-12-28T06:50:50: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:50:50: Client 172.21.0.1 [172.21.0.1:36578] disconnected: Protocol error.
+2026-12-28T06:50:59: New connection from 172.21.0.1:37220 on port 8883.
+2026-12-28T06:50:59: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:50:59: Client 172.21.0.1 [172.21.0.1:37220] disconnected: Protocol error.
+2026-12-28T06:51:09: New connection from 172.21.0.1:35568 on port 8883.
+2026-12-28T06:51:09: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:51:09: Client 172.21.0.1 [172.21.0.1:35568] disconnected: Protocol error.
+2026-12-28T06:51:20: New connection from 172.21.0.1:43686 on port 8883.
+2026-12-28T06:51:20: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:51:20: Client 172.21.0.1 [172.21.0.1:43686] disconnected: Protocol error.
+2026-12-28T06:51:29: New connection from 172.21.0.1:44626 on port 8883.
+2026-12-28T06:51:29: OpenSSL Error while trying to get the error[0]: error:0A000102:SSL routines::unsupported protocol
+2026-12-28T06:51:29: Client 172.21.0.1 [172.21.0.1:44626] disconnected: Protocol error.
+2026-12-28T06:51:34: mosquitto version 2.1.4 terminating
+2026-12-28T06:51:34: Saving in-memory database to /mosquitto/data//mosquitto.db.
+2026-12-28T06:51:35: mosquitto version 2.1.4 starting
+2026-12-28T06:51:35: Config loaded from /mosquitto/config/mosquitto.conf.
+2026-12-28T06:51:35: Bridge support available.
+2026-12-28T06:51:35: Persistence support available.
+2026-12-28T06:51:35: TLS support available.
+2026-12-28T06:51:35: TLS-PSK support available.
+2026-12-28T06:51:35: Websockets support available.
+2026-12-28T06:51:35: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+
+2026-12-28T06:51:35: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+
+2026-12-28T06:51:35: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:51:35: Plugin builtin-security has registered to receive 'basic-auth' events.
+2026-12-28T06:51:35: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
+
+2026-12-28T06:51:35: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
+
+2026-12-28T06:51:35: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+
+2026-12-28T06:51:35: Plugin builtin-security has registered to receive 'acl-check' events.
+2026-12-28T06:51:35: Opening ipv4 listen socket on port 1883.
+2026-12-28T06:51:35: Opening ipv4 listen socket on port 8883.
+2026-12-28T06:51:35: mosquitto version 2.1.4 running
+2026-12-28T06:51:35: New connection from 172.21.0.3:45033 on port 1883.
+2026-12-28T06:51:35: New client connected from 172.21.0.3:45033 as edge_monitor_local (p4, c1, k30, u'monitor').
+2026-12-28T06:51:35: New connection from 172.21.0.4:44563 on port 1883.
+2026-12-28T06:51:35: Client edge_service_local [(null):0] disconnected: session taken over.
+2026-12-28T06:51:35: New client connected from 172.21.0.4:44563 as edge_service_local (p4, c0, k30, u'edge_svc').
+2026-12-28T06:51:39: New connection from 172.21.0.1:48356 on port 8883.
+2026-12-28T06:51:40: New client connected from 172.21.0.1:48356 as esp32_01 (p4, c1, k30, u'node_esp32_01').
+2026-12-28T06:51:40: Client esp32_01 negotiated TLSv1.2 cipher ECDHE-RSA-AES256-GCM-SHA384
