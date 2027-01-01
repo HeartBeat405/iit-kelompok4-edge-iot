@@ -21,6 +21,8 @@ services:
       context: ./edge/edge_service
     container_name: edge-service
     restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
     depends_on:
       - mosquitto-edge
     environment:
